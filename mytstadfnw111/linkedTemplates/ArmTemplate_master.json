@@ -1,0 +1,264 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "mytstadfnw111"
+		},
+		"Azure Sql Dataset_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'Azure Sql Dataset'"
+		},
+		"AzureDataLakeStorage2_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AzureDataLakeStorage2'"
+		},
+		"AzureDataLakeStorage3_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AzureDataLakeStorage3'"
+		},
+		"AzureSqlDatabaseLinkedService_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AzureSqlDatabaseLinkedService'"
+		},
+		"AzureStorageLinkedServices_connectionString": {
+			"type": "secureString",
+			"metadata": "Secure string for 'connectionString' of 'AzureStorageLinkedServices'"
+		},
+		"AzureStoragelinkedService_connectionString": {
+			"type": "secureString",
+			"metadata": "Secure string for 'connectionString' of 'AzureStoragelinkedService'"
+		},
+		"LS_ADB_COST_accessToken": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accessToken' of 'LS_ADB_COST'"
+		},
+		"LS_ADLS_Sink_darshan_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_ADLS_Sink_darshan'"
+		},
+		"LS_ADLS_Sink_geena_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_ADLS_Sink_geena'"
+		},
+		"adlsgen2_cost_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'adlsgen2_cost'"
+		},
+		"Azure Sql Dataset_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "mytstadmin.database.windows.net"
+		},
+		"Azure Sql Dataset_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "mytstdb"
+		},
+		"Azure Sql Dataset_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "sqladmin"
+		},
+		"AzureDataLakeStorage2_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://mytststoragenew11.dfs.core.windows.net/"
+		},
+		"AzureDataLakeStorage3_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://mytststoragenew11.dfs.core.windows.net/"
+		},
+		"AzureSqlDatabaseLinkedService_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "mytstadmin.database.windows.net"
+		},
+		"AzureSqlDatabaseLinkedService_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "mytstdb"
+		},
+		"AzureSqlDatabaseLinkedService_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "sqladmin"
+		},
+		"HttpServer1_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://raw.githubusercontent.com/MicrosoftLearning/dp-203-azure-data-engineer/master/Allfiles/labs/01/adventureworks/products.csv"
+		},
+		"HttpServer2_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://raw.githubusercontent.com/tertiarycourses/TGS-2024042602-Microsoft-Certified-Fabric-Data-Engineer-Associate-DP-700-Training/refs/heads/main/labs/lab-01-fabric-workspace-lakehouse/data/products.csv"
+		},
+		"LS_ADB_COST_properties_typeProperties_existingClusterId": {
+			"type": "string",
+			"defaultValue": "1218-121417-bih4dlf6"
+		},
+		"LS_ADLS_Sink_darshan_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://mytststoragenew11.dfs.core.windows.net/"
+		},
+		"LS_ADLS_Sink_geena_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://mytststoragenew11.dfs.core.windows.net/"
+		},
+		"Products_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://raw.githubusercontent.com/tertiarycourses/TGS-2024042602-Microsoft-Certified-Fabric-Data-Engineer-Associate-DP-700-Training/refs/heads/main/labs/lab-01-fabric-workspace-lakehouse/data/products.csv"
+		},
+		"adlsgen2_cost_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://mytststoragenew11.dfs.core.windows.net/"
+		},
+		"githubserver_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://raw.githubusercontent.com/MicrosoftLearning/dp-data/main/sales.csv"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "mytstadfnw111_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"Azure Sql Dataset_password": {
+						"value": "[parameters('Azure Sql Dataset_password')]"
+					},
+					"AzureDataLakeStorage2_accountKey": {
+						"value": "[parameters('AzureDataLakeStorage2_accountKey')]"
+					},
+					"AzureDataLakeStorage3_accountKey": {
+						"value": "[parameters('AzureDataLakeStorage3_accountKey')]"
+					},
+					"AzureSqlDatabaseLinkedService_password": {
+						"value": "[parameters('AzureSqlDatabaseLinkedService_password')]"
+					},
+					"AzureStorageLinkedServices_connectionString": {
+						"value": "[parameters('AzureStorageLinkedServices_connectionString')]"
+					},
+					"AzureStoragelinkedService_connectionString": {
+						"value": "[parameters('AzureStoragelinkedService_connectionString')]"
+					},
+					"LS_ADB_COST_accessToken": {
+						"value": "[parameters('LS_ADB_COST_accessToken')]"
+					},
+					"LS_ADLS_Sink_darshan_accountKey": {
+						"value": "[parameters('LS_ADLS_Sink_darshan_accountKey')]"
+					},
+					"LS_ADLS_Sink_geena_accountKey": {
+						"value": "[parameters('LS_ADLS_Sink_geena_accountKey')]"
+					},
+					"adlsgen2_cost_accountKey": {
+						"value": "[parameters('adlsgen2_cost_accountKey')]"
+					},
+					"Azure Sql Dataset_properties_typeProperties_server": {
+						"value": "[parameters('Azure Sql Dataset_properties_typeProperties_server')]"
+					},
+					"Azure Sql Dataset_properties_typeProperties_database": {
+						"value": "[parameters('Azure Sql Dataset_properties_typeProperties_database')]"
+					},
+					"Azure Sql Dataset_properties_typeProperties_userName": {
+						"value": "[parameters('Azure Sql Dataset_properties_typeProperties_userName')]"
+					},
+					"AzureDataLakeStorage2_properties_typeProperties_url": {
+						"value": "[parameters('AzureDataLakeStorage2_properties_typeProperties_url')]"
+					},
+					"AzureDataLakeStorage3_properties_typeProperties_url": {
+						"value": "[parameters('AzureDataLakeStorage3_properties_typeProperties_url')]"
+					},
+					"AzureSqlDatabaseLinkedService_properties_typeProperties_server": {
+						"value": "[parameters('AzureSqlDatabaseLinkedService_properties_typeProperties_server')]"
+					},
+					"AzureSqlDatabaseLinkedService_properties_typeProperties_database": {
+						"value": "[parameters('AzureSqlDatabaseLinkedService_properties_typeProperties_database')]"
+					},
+					"AzureSqlDatabaseLinkedService_properties_typeProperties_userName": {
+						"value": "[parameters('AzureSqlDatabaseLinkedService_properties_typeProperties_userName')]"
+					},
+					"HttpServer1_properties_typeProperties_url": {
+						"value": "[parameters('HttpServer1_properties_typeProperties_url')]"
+					},
+					"HttpServer2_properties_typeProperties_url": {
+						"value": "[parameters('HttpServer2_properties_typeProperties_url')]"
+					},
+					"LS_ADB_COST_properties_typeProperties_existingClusterId": {
+						"value": "[parameters('LS_ADB_COST_properties_typeProperties_existingClusterId')]"
+					},
+					"LS_ADLS_Sink_darshan_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLS_Sink_darshan_properties_typeProperties_url')]"
+					},
+					"LS_ADLS_Sink_geena_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLS_Sink_geena_properties_typeProperties_url')]"
+					},
+					"Products_properties_typeProperties_url": {
+						"value": "[parameters('Products_properties_typeProperties_url')]"
+					},
+					"adlsgen2_cost_properties_typeProperties_url": {
+						"value": "[parameters('adlsgen2_cost_properties_typeProperties_url')]"
+					},
+					"githubserver_properties_typeProperties_url": {
+						"value": "[parameters('githubserver_properties_typeProperties_url')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "mytstadfnw111_ArmTemplate_1",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'mytstadfnw111_ArmTemplate_0')]"
+			]
+		},
+		{
+			"name": "mytstadfnw111_ArmTemplate_2",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_2.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'mytstadfnw111_ArmTemplate_1')]"
+			]
+		}
+	]
+}

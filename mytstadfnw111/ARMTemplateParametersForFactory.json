@@ -1,0 +1,87 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "mytstadfnw111"
+		},
+		"Azure Sql Dataset_password": {
+			"value": ""
+		},
+		"AzureDataLakeStorage2_accountKey": {
+			"value": ""
+		},
+		"AzureDataLakeStorage3_accountKey": {
+			"value": ""
+		},
+		"AzureSqlDatabaseLinkedService_password": {
+			"value": ""
+		},
+		"AzureStorageLinkedServices_connectionString": {
+			"value": ""
+		},
+		"AzureStoragelinkedService_connectionString": {
+			"value": ""
+		},
+		"LS_ADB_COST_accessToken": {
+			"value": ""
+		},
+		"LS_ADLS_Sink_darshan_accountKey": {
+			"value": ""
+		},
+		"LS_ADLS_Sink_geena_accountKey": {
+			"value": ""
+		},
+		"adlsgen2_cost_accountKey": {
+			"value": ""
+		},
+		"Azure Sql Dataset_properties_typeProperties_server": {
+			"value": "mytstadmin.database.windows.net"
+		},
+		"Azure Sql Dataset_properties_typeProperties_database": {
+			"value": "mytstdb"
+		},
+		"Azure Sql Dataset_properties_typeProperties_userName": {
+			"value": "sqladmin"
+		},
+		"AzureDataLakeStorage2_properties_typeProperties_url": {
+			"value": "https://mytststoragenew11.dfs.core.windows.net/"
+		},
+		"AzureDataLakeStorage3_properties_typeProperties_url": {
+			"value": "https://mytststoragenew11.dfs.core.windows.net/"
+		},
+		"AzureSqlDatabaseLinkedService_properties_typeProperties_server": {
+			"value": "mytstadmin.database.windows.net"
+		},
+		"AzureSqlDatabaseLinkedService_properties_typeProperties_database": {
+			"value": "mytstdb"
+		},
+		"AzureSqlDatabaseLinkedService_properties_typeProperties_userName": {
+			"value": "sqladmin"
+		},
+		"HttpServer1_properties_typeProperties_url": {
+			"value": "https://raw.githubusercontent.com/MicrosoftLearning/dp-203-azure-data-engineer/master/Allfiles/labs/01/adventureworks/products.csv"
+		},
+		"HttpServer2_properties_typeProperties_url": {
+			"value": "https://raw.githubusercontent.com/tertiarycourses/TGS-2024042602-Microsoft-Certified-Fabric-Data-Engineer-Associate-DP-700-Training/refs/heads/main/labs/lab-01-fabric-workspace-lakehouse/data/products.csv"
+		},
+		"LS_ADB_COST_properties_typeProperties_existingClusterId": {
+			"value": "1218-121417-bih4dlf6"
+		},
+		"LS_ADLS_Sink_darshan_properties_typeProperties_url": {
+			"value": "https://mytststoragenew11.dfs.core.windows.net/"
+		},
+		"LS_ADLS_Sink_geena_properties_typeProperties_url": {
+			"value": "https://mytststoragenew11.dfs.core.windows.net/"
+		},
+		"Products_properties_typeProperties_url": {
+			"value": "https://raw.githubusercontent.com/tertiarycourses/TGS-2024042602-Microsoft-Certified-Fabric-Data-Engineer-Associate-DP-700-Training/refs/heads/main/labs/lab-01-fabric-workspace-lakehouse/data/products.csv"
+		},
+		"adlsgen2_cost_properties_typeProperties_url": {
+			"value": "https://mytststoragenew11.dfs.core.windows.net/"
+		},
+		"githubserver_properties_typeProperties_url": {
+			"value": "https://raw.githubusercontent.com/MicrosoftLearning/dp-data/main/sales.csv"
+		}
+	}
+}
