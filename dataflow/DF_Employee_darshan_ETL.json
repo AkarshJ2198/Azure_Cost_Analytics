@@ -1,0 +1,69 @@
+{
+	"name": "DF_Employee_darshan_ETL",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DS_SQL_Employees_darshan",
+						"type": "DatasetReference"
+					},
+					"name": "sourcesemployee"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_ADLS_Employee_darshan_Output",
+						"type": "DatasetReference"
+					},
+					"name": "sinkemployeeoutput"
+				}
+			],
+			"transformations": [
+				{
+					"name": "filtersalarydarshan"
+				},
+				{
+					"name": "calculatenewsalarydarshan"
+				},
+				{
+					"name": "selectrequiredcolumns"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          EmployeeID as integer,",
+				"          EmployeeName as string,",
+				"          Department as string,",
+				"          City as string,",
+				"          Salary as integer",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> sourcesemployee",
+				"sourcesemployee filter(Salary > 30000) ~> filtersalarydarshan",
+				"filtersalarydarshan derive(Salary = Salary * 1.10) ~> calculatenewsalarydarshan",
+				"calculatenewsalarydarshan select(mapColumn(",
+				"          EmployeeID,",
+				"          EmployeeName,",
+				"          Department,",
+				"          City,",
+				"          Salary",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> selectrequiredcolumns",
+				"selectrequiredcolumns sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          FirstName as string,",
+				"          LastName as string",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sinkemployeeoutput"
+			]
+		}
+	}
+}

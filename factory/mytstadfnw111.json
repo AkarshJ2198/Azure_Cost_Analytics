@@ -1,0 +1,16 @@
+{
+	"name": "mytstadfnw111",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "ded813c9-3908-45ba-9291-0f5905306989",
+		"tenantId": "9d39c862-a3c6-4ce7-9841-bb56d436e2fe"
+	}
+}

@@ -1,0 +1,65 @@
+{
+	"name": "DF_Employee_ETL",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DS_SQL_Employees",
+						"type": "DatasetReference"
+					},
+					"name": "sourceemployees"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_ADLS_Employee_Output",
+						"type": "DatasetReference"
+					},
+					"name": "SinkEmployeeOutput"
+				}
+			],
+			"transformations": [
+				{
+					"name": "FilterSalary"
+				},
+				{
+					"name": "CalculateNewSalary"
+				},
+				{
+					"name": "SelectRequiredColumns"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          EmployeeID as integer,",
+				"          EmployeeName as string,",
+				"          Department as string,",
+				"          City as string,",
+				"          Salary as integer",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> sourceemployees",
+				"sourceemployees filter(Salary > 30000) ~> FilterSalary",
+				"FilterSalary derive(NewSalary = Salary * 1.10) ~> CalculateNewSalary",
+				"CalculateNewSalary select(mapColumn(",
+				"          EmployeeID,",
+				"          EmployeeName,",
+				"          Department,",
+				"          City,",
+				"          NewSalary",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> SelectRequiredColumns",
+				"SelectRequiredColumns sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> SinkEmployeeOutput"
+			]
+		}
+	}
+}

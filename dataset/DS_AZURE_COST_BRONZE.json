@@ -1,0 +1,21 @@
+{
+	"name": "DS_AZURE_COST_BRONZE",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "adlsgen2_cost",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"folderPath": "bronze/azure_cost",
+				"fileSystem": "costanalysisdata"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

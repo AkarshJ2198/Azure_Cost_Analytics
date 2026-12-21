@@ -1,0 +1,319 @@
+{
+	"name": "PL_AZURE_COST_ANALYTICS_MASTER",
+	"properties": {
+		"activities": [
+			{
+				"name": "GM_CHECK_EXPORT_FOLDER",
+				"type": "GetMetadata",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataset": {
+						"referenceName": "DS_AZURE_COST_SOURCE",
+						"type": "DatasetReference",
+						"parameters": {
+							"p_directory": {
+								"value": "@pipeline().parameters.p_source_directory",
+								"type": "Expression"
+							}
+						}
+					},
+					"fieldList": [
+						"exists"
+					],
+					"storeSettings": {
+						"type": "AzureBlobFSReadSettings",
+						"recursive": true,
+						"enablePartitionDiscovery": false
+					},
+					"formatSettings": {
+						"type": "DelimitedTextReadSettings"
+					}
+				}
+			},
+			{
+				"name": "IF_EXPORT_FOLDER_EXIST",
+				"type": "IfCondition",
+				"dependsOn": [
+					{
+						"activity": "GM_CHECK_EXPORT_FOLDER",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"expression": {
+						"value": "@equals(\n    activity('GM_CHECK_EXPORT_FOLDER').output.exists,\n    true\n)",
+						"type": "Expression"
+					},
+					"ifFalseActivities": [
+						{
+							"name": "FAIL_SOURCE_FOLDER_NOT_FOUND",
+							"type": "Fail",
+							"dependsOn": [],
+							"userProperties": [],
+							"typeProperties": {
+								"message": "Azure cost management export directory was not found.",
+								"errorCode": "COST_SOURCE_FOLDER_MISSING"
+							}
+						}
+					],
+					"ifTrueActivities": [
+						{
+							"name": "GM_GET_COST_EXPORT_FILES",
+							"type": "GetMetadata",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"dataset": {
+									"referenceName": "DS_AZURE_COST_SOURCE",
+									"type": "DatasetReference",
+									"parameters": {
+										"p_directory": {
+											"value": "@pipeline().parameters.p_source_directory",
+											"type": "Expression"
+										}
+									}
+								},
+								"fieldList": [
+									"childItems"
+								],
+								"storeSettings": {
+									"type": "AzureBlobFSReadSettings",
+									"recursive": true,
+									"enablePartitionDiscovery": false
+								},
+								"formatSettings": {
+									"type": "DelimitedTextReadSettings"
+								}
+							}
+						},
+						{
+							"name": "NB_BRONZE_INGESTION",
+							"type": "DatabricksNotebook",
+							"dependsOn": [
+								{
+									"activity": "GM_GET_COST_EXPORT_FILES",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"notebookPath": "/Users/mahadev@akarsh013outlook.onmicrosoft.com/NB_01_COST_BRONZE_INGESTION",
+								"baseParameters": {
+									"p_source_path": {
+										"value": "@concat('abfss://',pipeline().parameters.p_source_container,'@',pipeline().parameters.p_storage_account,'.dfs.core.windows.net/',pipeline().parameters.p_source_directory,'/')",
+										"type": "Expression"
+									},
+									"p_processing_date": {
+										"value": "@formatDateTime(utcNow(),'yyyy-MM-dd')\n",
+										"type": "Expression"
+									},
+									"p_pipeline_run_id": {
+										"value": "@pipeline().RunId",
+										"type": "Expression"
+									},
+									"p_full_load": {
+										"value": "@string(pipeline().parameters.p_full_load)",
+										"type": "Expression"
+									},
+									"p_export_type": "ActualCost",
+									"p_file_format": {
+										"value": "auto",
+										"type": "Expression"
+									},
+									"p_catalog": "azure_cost_analytics"
+								}
+							},
+							"linkedServiceName": {
+								"referenceName": "LS_ADB_COST",
+								"type": "LinkedServiceReference"
+							}
+						},
+						{
+							"name": "NB_SILVER_TRANSFORMATION",
+							"type": "DatabricksNotebook",
+							"dependsOn": [
+								{
+									"activity": "NB_BRONZE_INGESTION",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"notebookPath": "/Users/mahadev@akarsh013outlook.onmicrosoft.com/NB_02_COST_SILVER_TRANSFORMATION",
+								"baseParameters": {
+									"p_processing_date": {
+										"value": "@formatDateTime(utcNow(),'yyyy-MM-dd')",
+										"type": "Expression"
+									},
+									"p_pipeline_run_id": {
+										"value": "@pipeline().RunId",
+										"type": "Expression"
+									},
+									"p_full_load": {
+										"value": "@string(pipeline().parameters.p_full_load)",
+										"type": "Expression"
+									},
+									"p_catalog": "azure_cost_analytics"
+								}
+							},
+							"linkedServiceName": {
+								"referenceName": "LS_ADB_COST",
+								"type": "LinkedServiceReference"
+							}
+						},
+						{
+							"name": "NB_GOLD_AGGREGATION",
+							"type": "DatabricksNotebook",
+							"dependsOn": [
+								{
+									"activity": "NB_SILVER_TRANSFORMATION",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"notebookPath": "/Users/mahadev@akarsh013outlook.onmicrosoft.com/NB_03_COST_GOLD_AGGREGATION",
+								"baseParameters": {
+									"p_processing_date": {
+										"value": "@formatDateTime(utcNow(),'yyyy-MM-dd')",
+										"type": "Expression"
+									},
+									"p_pipeline_run_id": {
+										"value": "@pipeline().RunId\n",
+										"type": "Expression"
+									},
+									"p_catalog": "azure_cost_analytics"
+								}
+							},
+							"linkedServiceName": {
+								"referenceName": "LS_ADB_COST",
+								"type": "LinkedServiceReference"
+							}
+						},
+						{
+							"name": "NB_DATA_QUALITY",
+							"type": "DatabricksNotebook",
+							"dependsOn": [
+								{
+									"activity": "NB_GOLD_AGGREGATION",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"notebookPath": "/Users/mahadev@akarsh013outlook.onmicrosoft.com/NB_04_COST_DATA_QUALITY",
+								"baseParameters": {
+									"p_pipeline_run_id": {
+										"value": "@pipeline().RunId",
+										"type": "Expression"
+									},
+									"p_catalog": "azure_cost_analytics"
+								}
+							},
+							"linkedServiceName": {
+								"referenceName": "LS_ADB_COST",
+								"type": "LinkedServiceReference"
+							}
+						}
+					]
+				}
+			}
+		],
+		"parameters": {
+			"p_source_container": {
+				"type": "string",
+				"defaultValue": "costanalysisdata"
+			},
+			"p_source_directory": {
+				"type": "string",
+				"defaultValue": "dailyexports"
+			},
+			"p_storage_account": {
+				"type": "string",
+				"defaultValue": "mytststoragenew11"
+			},
+			"p_processing_date": {
+				"type": "string",
+				"defaultValue": "@formatDateTime(utcNow(),'yyyy-MM-dd')"
+			},
+			"p_full_load": {
+				"type": "bool",
+				"defaultValue": false
+			},
+			"p_catalog": {
+				"type": "string",
+				"defaultValue": "azure_cost_analytics"
+			}
+		},
+		"variables": {
+			"v_execution": {
+				"type": "String",
+				"defaultValue": "STARTED"
+			},
+			"v_file_count": {
+				"type": "Integer",
+				"defaultValue": 0
+			},
+			"v_error_message": {
+				"type": "String"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-20T18:21:37Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

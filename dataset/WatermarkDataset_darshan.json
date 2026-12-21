@@ -1,0 +1,17 @@
+{
+	"name": "WatermarkDataset_darshan",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureSqlDatabaseLinkedService",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "watermarktable_darshan"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

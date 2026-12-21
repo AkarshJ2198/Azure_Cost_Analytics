@@ -1,0 +1,14 @@
+{
+	"name": "Products",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"description": " Product list via HTTP",
+		"annotations": [],
+		"type": "HttpServer",
+		"typeProperties": {
+			"url": "https://raw.githubusercontent.com/tertiarycourses/TGS-2024042602-Microsoft-Certified-Fabric-Data-Engineer-Associate-DP-700-Training/refs/heads/main/labs/lab-01-fabric-workspace-lakehouse/data/products.csv",
+			"enableServerCertificateValidation": true,
+			"authenticationType": "Anonymous"
+		}
+	}
+}

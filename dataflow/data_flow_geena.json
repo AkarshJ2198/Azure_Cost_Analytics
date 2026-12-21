@@ -1,0 +1,65 @@
+{
+	"name": "data_flow_geena",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DS_SQL_Employees",
+						"type": "DatasetReference"
+					},
+					"name": "sourceemployeesgeena"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_ADLS_Employee_Output",
+						"type": "DatasetReference"
+					},
+					"name": "sinkemployeeoutputgeena"
+				}
+			],
+			"transformations": [
+				{
+					"name": "filtersalarygeena"
+				},
+				{
+					"name": "calculatenewsalarygeena"
+				},
+				{
+					"name": "selectrequiredcolmgeena"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          EmployeeID as integer,",
+				"          EmployeeName as string,",
+				"          Department as string,",
+				"          City as string,",
+				"          Salary as integer",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> sourceemployeesgeena",
+				"sourceemployeesgeena filter(Salary > 30000) ~> filtersalarygeena",
+				"filtersalarygeena derive(Salary = Salary * 1.10) ~> calculatenewsalarygeena",
+				"calculatenewsalarygeena select(mapColumn(",
+				"          EmployeeID,",
+				"          EmployeeName,",
+				"          Department,",
+				"          City,",
+				"          Salary",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> selectrequiredcolmgeena",
+				"selectrequiredcolmgeena sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sinkemployeeoutputgeena"
+			]
+		}
+	}
+}

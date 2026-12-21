@@ -1,0 +1,38 @@
+{
+	"name": "DS_ADLS_Parquet_Sink_geena",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_ADLS_Sink_geena",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"FolderName": {
+				"type": "string",
+				"defaultValue": "raw"
+			},
+			"FileName": {
+				"type": "string",
+				"defaultValue": "Customers.parquet"
+			}
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@dataset().FileName",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().FolderName",
+					"type": "Expression"
+				},
+				"fileSystem": "bulkcopy"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

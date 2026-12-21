@@ -1,0 +1,17 @@
+{
+	"name": "WatermarkDataset_mahadev",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureSqlDatabaseLinkedService",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "watermarktable_mahadevprasad"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
